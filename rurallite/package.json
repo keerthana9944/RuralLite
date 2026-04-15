@@ -4,9 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "check:env": "node ./scripts/check-env.mjs",
+    "prebuild": "npm run check:env",
+    "prestart": "npm run check:env",
     "build": "next build",
     "start": "next start",
-    "lint": "echo 'Linting disabled - Next.js handles validation during build'"
+    "lint": "echo 'Linting disabled - Next.js handles validation during build'",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:ci": "jest --runInBand",
+    "ci": "npm run test:ci && npm run build"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.709.0",

@@ -258,6 +258,16 @@ To add new tests:
 4. Run `npm run test:watch` to develop iteratively
 5. Run `npm run test:coverage` to verify thresholds are met
 
+## Deployment
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the deployment environment checklist and validation commands.
+
+Current CI checks:
+
+- `npm run check:env`
+- `npm run test:ci`
+- `npm run build`
+
 ### Troubleshooting
 
 **Error: Cannot find module 'jsdom'**

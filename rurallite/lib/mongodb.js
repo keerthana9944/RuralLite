@@ -2,12 +2,9 @@
 // Direct MongoDB connection (no Prisma)
 
 import { MongoClient } from "mongodb";
+import { getCriticalEnv } from "./env";
 
-if (!process.env.DATABASE_URL) {
-    throw new Error("Please define the DATABASE_URL environment variable");
-}
-
-const uri = process.env.DATABASE_URL;
+const uri = getCriticalEnv("DATABASE_URL");
 const options = {};
 
 let client;

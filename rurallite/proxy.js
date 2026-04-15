@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 import { applyCorsHeaders, createPreflightResponse } from "./lib/corsConfig";
+import { getCriticalEnv } from "./lib/env";
 
-const JWT_SECRET =
-  process.env.JWT_SECRET || "your-secret-key-change-in-production";
+const JWT_SECRET = getCriticalEnv("JWT_SECRET", {
+  developmentFallback: "dev-access-secret-change-in-production",
+});
 
-export async function middleware(request) {
+export async function proxy(request) {
   const { pathname } = request.nextUrl;
   const origin = request.headers.get("origin") || "";
   const requestId = request.headers.get("x-request-id") || crypto.randomUUID();
@@ -114,16 +116,16 @@ export async function middleware(request) {
 
     if (!token) {
       const url = new URL("/login", request.url);
-        return attachRequestId(NextResponse.redirect(url));
+      return attachRequestId(NextResponse.redirect(url));
     }
 
     try {
       const secret = new TextEncoder().encode(JWT_SECRET);
       await jwtVerify(token, secret);
-        return attachRequestId(NextResponse.next());
+      return attachRequestId(NextResponse.next());
     } catch (err) {
       const url = new URL("/login", request.url);
-        return attachRequestId(NextResponse.redirect(url));
+      return attachRequestId(NextResponse.redirect(url));
     }
   }
 
@@ -139,7 +141,7 @@ export async function middleware(request) {
   );
 }
 
-// Configure which paths the middleware should run on
+// Configure which paths the proxy should run on
 export const config = {
   matcher: [
     "/api/:path*", // Apply to all API routes for CORS

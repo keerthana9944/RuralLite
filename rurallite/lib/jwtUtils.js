@@ -1,8 +1,13 @@
 import jwt from "jsonwebtoken";
+import { getCriticalEnv } from "./env";
 
-// JWT Secrets - In production, these should be stored in environment variables
-const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key-change-in-production";
-const REFRESH_SECRET = process.env.REFRESH_SECRET || "your-refresh-secret-key-change-in-production";
+// JWT Secrets - In production, these must be stored in environment variables
+export const JWT_SECRET = getCriticalEnv("JWT_SECRET", {
+    developmentFallback: "dev-access-secret-change-in-production",
+});
+export const REFRESH_SECRET = getCriticalEnv("REFRESH_SECRET", {
+    developmentFallback: "dev-refresh-secret-change-in-production",
+});
 
 // Token expiry times
 const ACCESS_TOKEN_EXPIRY = "15m"; // 15 minutes

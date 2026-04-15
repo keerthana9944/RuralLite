@@ -4,7 +4,7 @@ const createJestConfig = nextJest({ dir: './' });
 const customJestConfig = {
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   testEnvironment: 'jsdom',
-  collectCoverage: true,
+  collectCoverage: false,
   collectCoverageFrom: [
     '__tests__/**/*.{js,jsx}',
     'lib/utils/**/*.{js,jsx}',
@@ -28,6 +28,7 @@ const customJestConfig = {
     '/dist/',
     '/tests/',
   ],
+  modulePathIgnorePatterns: ['<rootDir>/.next/standalone/'],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/$1',
   },
